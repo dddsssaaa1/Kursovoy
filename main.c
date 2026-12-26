@@ -28,26 +28,30 @@ int main(void)
     SetConsoleCP(CP_UTF8);
 #endif
     puts("Контроль облачной инфраструктуры. Вариант 19");
-    puts("Анализ RAM, TMP и PWR и поиск инцидентов.");
+    puts("Анализ RAM, TMP и PWR, поиск инцидентов и расчёт статистики.");
     for (;;) {
         printf("\nПоследний отсчёт: %d, k = %d, L = %.4g%%\n", n, k, limit);
         puts("1. Загрузить тестовый набор\n2. Ввести измерения вручную");
-        puts("3. Изменить шаг k и порог L");
-        puts("4. Выполнить анализ\n5. Показать журнал инцидентов");
-        puts("0. Выход");
+        puts("3. Загрузить файл\n4. Изменить шаг k и порог L");
+        puts("5. Выполнить анализ\n6. Показать журнал инцидентов");
+        puts("7. Рассчитать статистику\n0. Выход");
         printf("Ваш выбор: ");
         if (!read_line(line, sizeof line) || !strcmp(line, "0"))
             break;
-        if (strlen(line) != 1 || line[0] < '1' || line[0] > '5') {
+        if (strlen(line) != 1 || line[0] < '1' || line[0] > '7') {
             puts("Нет такого пункта.");
             continue;
         }
-        if (line[0] <= '2') {
+        if (line[0] <= '3') {
             if (line[0] == '1') {
                 load_test(data);
                 loaded = 1;
-            } else {
+            } else if (line[0] == '2') {
                 loaded = read_manual(data);
+            } else {
+                printf("Имя файла (Enter для telemetry.txt): ");
+                if (!read_line(line, sizeof line)) break;
+                loaded = read_telemetry(*line ? line : "telemetry.txt", data);
             }
             if (loaded) {
                 n = print_telemetry(data);
@@ -55,7 +59,7 @@ int main(void)
             } else {
                 puts("Данные не изменены.");
             }
-        } else if (line[0] == '3') {
+        } else if (line[0] == '4') {
             printf("Шаг k (1..99): ");
             if (!read_line(line, sizeof line)) break;
             new_k = strtol(line, &end, 10);
@@ -74,14 +78,15 @@ int main(void)
             limit = new_limit;
             ready = 0;
         } else if (!n) {
-            puts("Сначала загрузите данные через пункт 1 или 2.");
-        } else if (line[0] == '5') {
+            puts("Сначала загрузите данные через пункт 1, 2 или 3.");
+        } else if (line[0] == '6') {
             if (ready) print_incidents(&report);
-            else puts("Сначала выполните анализ в пункте 4.");
+            else puts("Сначала выполните анализ в пункте 5.");
         } else {
             analyze(data, k, limit, &report);
             ready = 1;
-            print_report(data, k, limit, &report);
+            if (line[0] == '5') print_report(data, k, limit, &report);
+            else print_statistics(data, n);
         }
     }
     return 0;

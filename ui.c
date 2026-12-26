@@ -78,3 +78,37 @@ int print_telemetry(const Series data[])
     return last;
 }
 
+void print_statistics(const Series data[], int n)
+{
+    const char *names[] = {"RAM", "TMP", "PWR"};
+    Stats raw[COMP_COUNT], a, b;
+    int q, c, j;
+    for (q = 0; q <= 1; q++) {
+        puts(q ? "\nСтатистика Q (%)" : "\nСтатистика X");
+        puts("Код    N   Среднее       Min       Max    Размах      V, %");
+        for (c = 0; c < COMP_COUNT; c++) {
+            a = calc_stats(&data[c], q, 1, n);
+            if (!q) raw[c] = a;
+            if (a.n)
+                printf("%s %4d%10.2f%10.2f%10.2f%10.2f%10.2f\n",
+                       names[c], a.n, a.mean, a.min, a.max, a.range, a.cv);
+            else
+                printf("%s    нет данных\n", names[c]);
+        }
+    }
+    puts("\nСравнение частей интервала по X");
+    for (c = 0; c < COMP_COUNT; c++) {
+        a = calc_stats(&data[c], 0, 1, n/2);
+        b = calc_stats(&data[c], 0, n/2 + 1, n);
+        if (a.n && b.n)
+            printf("%s: %.2f -> %.2f, изменение %+.2f\n", names[c], a.mean, b.mean, b.mean-a.mean);
+        else
+            printf("%s: недостаточно данных\n", names[c]);
+    }
+    puts("\nЧисленное сравнение средних X (единицы различаются)");
+    for (c = 0; c < COMP_COUNT; c++)
+        for (j = c+1; j < COMP_COUNT; j++)
+            if (raw[c].n && raw[j].n)
+                printf("%s / %s: %.2f и %.2f, разность %+.2f\n",
+                       names[c], names[j], raw[c].mean, raw[j].mean, raw[c].mean-raw[j].mean);
+}

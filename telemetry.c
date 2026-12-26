@@ -20,6 +20,25 @@ void load_test(Series data[])
         data[c] = sample[c];
 }
 
+/* Читаем одно поле до пробела, перевода строки или конца файла. */
+static int read_token(FILE *file, char token[])
+{
+    int ch, n = 0;
+    do {
+        ch = fgetc(file);
+    } while (isspace(ch));
+    if (ch == EOF)
+        return 0;
+    while (ch != EOF && !isspace(ch)) {
+        if (n >= 63 || ch == 0)
+            return -1;
+        token[n++] = (char)ch;
+        ch = fgetc(file);
+    }
+    token[n] = '\0';
+    return 1;
+}
+
 /* Вставка после всех точек с таким же номером отсчёта. */
 static void add_point(Series *row, int time, float x)
 {
@@ -92,3 +111,46 @@ int read_manual(Series data[])
     return count;
 }
 
+/* Читаем тройки T K X до конца файла, сохраняя все допустимые записи. */
+int read_telemetry(const char *path, Series data[])
+{
+    FILE *file = fopen(path, "rb");
+    Series temp[COMP_COUNT] = {0};
+    char stamp[64], code[64], value[64];
+    int status, count = 0, bad = 0;
+    const char *error;
+
+    if (!file) {
+        puts("Не удалось открыть файл.");
+        return 0;
+    }
+    while ((status = read_token(file, stamp)) != 0) {
+        if (status < 0 || read_token(file, code) != 1 || read_token(file, value) != 1) {
+            puts("Неполная запись или слишком длинное поле. Чтение остановлено.");
+            bad++;
+            break;
+        }
+        if (!count && !bad && strncmp(stamp, "\xEF\xBB\xBF", 3) == 0)
+            memmove(stamp, stamp + 3, strlen(stamp + 3) + 1);
+        error = parse_record(stamp, code, value, temp);
+        if (error) {
+            printf("Запись %d: %s.\n", count + bad + 1, error);
+            bad++;
+        } else {
+            count++;
+        }
+    }
+    if (ferror(file)) {
+        puts("Ошибка чтения.");
+        fclose(file);
+        return 0;
+    }
+    fclose(file);
+    printf("Принято записей: %d, ошибок: %d.\n", count, bad);
+    if (!count) {
+        puts(bad ? "Нет корректных записей." : "Пустой файл.");
+        return 0;
+    }
+    memcpy(data, temp, sizeof temp);
+    return 1;
+}

@@ -148,6 +148,7 @@
     <ClCompile Include="telemetry.c" />
     <ClCompile Include="ui.c" />
     <ClInclude Include="telemetry.h" />
+    <None Include="telemetry.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

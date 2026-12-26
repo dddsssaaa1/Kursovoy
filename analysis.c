@@ -76,3 +76,30 @@ void analyze(Series data[], int k, float limit, Report *report)
     }
 }
 
+/* Одна функция для X и Q на любом участке ряда. */
+Stats calc_stats(const Series *series, int use_q, int first, int last)
+{
+    Stats s = {0};
+    double values[MAX_POINTS], x, diff, sum = 0;
+    int i;
+    for (i = 0; i < series->size; i++) {
+        const Point *p = &series->points[i];
+        x = use_q ? p->q : p->x;
+        if (p->time < first || p->time > last || !isfinite(x))
+            continue;
+        if (!s.n || x < s.min) s.min = x;
+        if (!s.n || x > s.max) s.max = x;
+        values[s.n++] = x;
+        s.mean += x;
+    }
+    if (!s.n) return s;
+    s.mean /= s.n;
+    s.range = s.max - s.min;
+    for (i = 0; i < s.n; i++) {
+        diff = values[i] - s.mean;
+        sum += diff * diff;
+    }
+    if (fabs(s.mean) >= 1e-6)
+        s.cv = 100 * sqrt(sum / s.n) / fabs(s.mean);
+    return s;
+}

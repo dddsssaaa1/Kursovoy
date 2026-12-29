@@ -22,8 +22,8 @@
         <mxCell id="pair" vertex="1" parent="1" value="i &lt; k" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=29;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;shape=rhombus;perimeter=rhombusPerimeter;">
           <mxGeometry as="geometry" x="167.5" y="565.0" width="269" height="110" />
         </mxCell>
-        <mxCell id="none" vertex="1" parent="1" value="Q[i] ← NaN" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=27;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;rounded=0;">
-          <mxGeometry as="geometry" x="507.5" y="589.0" width="207" height="62" />
+        <mxCell id="none" vertex="1" parent="1" value="Нет пары&#10;Q[i] ← NaN" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=27;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;rounded=0;">
+          <mxGeometry as="geometry" x="507.5" y="577.0" width="207" height="86" />
         </mxCell>
         <mxCell id="mean" vertex="1" parent="1" value="M ← (|X[i]| + |X[i−k]|) / 2" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=27;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;rounded=0;">
           <mxGeometry as="geometry" x="90.0" y="718.0" width="424" height="60" />
@@ -34,8 +34,8 @@
         <mxCell id="error" vertex="1" parent="1" value="Q[i] ← NaN&#10;E ← E + 1" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=27;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;rounded=0;">
           <mxGeometry as="geometry" x="507.5" y="835.0" width="207" height="86" />
         </mxCell>
-        <mxCell id="q" vertex="1" parent="1" value="Q[i] ← 100 · (X[i] − X[i−k]) / M" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=27;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;rounded=0;">
-          <mxGeometry as="geometry" x="62.5" y="976.0" width="479" height="62" />
+        <mxCell id="q" vertex="1" parent="1" value="Изменение в процентах&#10;Q[i] ← 100 · (X[i] − X[i−k]) / M" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=27;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;rounded=0;">
+          <mxGeometry as="geometry" x="62.5" y="964.0" width="479" height="86" />
         </mxCell>
         <mxCell id="next" vertex="1" parent="1" value="i ← i + 1" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=28;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;rounded=0;">
           <mxGeometry as="geometry" x="188.5" y="1087.0" width="227" height="62" />
@@ -100,7 +100,7 @@
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
         <mxCell id="b32" vertex="1" parent="1" value="Нет" style="text;strokeColor=none;fillColor=none;html=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#111111;fontFamily=Arial;">
-          <mxGeometry as="geometry" x="305.0" y="939.0" width="58" height="30" />
+          <mxGeometry as="geometry" x="307" y="933" width="58" height="30" />
         </mxCell>
         <mxCell id="e33" edge="1" parent="1" source="q" target="next" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#111111;strokeWidth=2.1;">
           <mxGeometry as="geometry" relative="1" />

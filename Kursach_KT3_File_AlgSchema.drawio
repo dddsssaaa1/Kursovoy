@@ -16,11 +16,11 @@
         <mxCell id="ok" vertex="1" parent="1" value="f ≠ NULL" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=28;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;shape=rhombus;perimeter=rhombusPerimeter;">
           <mxGeometry as="geometry" x="92.0" y="348.0" width="312" height="114" />
         </mxCell>
-        <mxCell id="zero" vertex="1" parent="1" value="r ← 0" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=28;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;rounded=0;">
-          <mxGeometry as="geometry" x="531.0" y="375.0" width="192" height="60" />
+        <mxCell id="zero" vertex="1" parent="1" value="Ошибка открытия&#10;r ← 0" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=28;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;rounded=0;">
+          <mxGeometry as="geometry" x="479.0" y="362.0" width="296" height="86" />
         </mxCell>
-        <mxCell id="scan" vertex="1" parent="1" value="m ← fscanf(f, fmt, T, K, X)" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=27;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=22;">
-          <mxGeometry as="geometry" x="18.0" y="507.0" width="460" height="68" />
+        <mxCell id="scan" vertex="1" parent="1" value="Чтение записи&#10;m ← fscanf(f, fmt, T, K, X)" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=27;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;shape=parallelogram;perimeter=parallelogramPerimeter;fixedSize=1;size=22;">
+          <mxGeometry as="geometry" x="18.0" y="497.0" width="460" height="88" />
         </mxCell>
         <mxCell id="full" vertex="1" parent="1" value="m = 3&#10;∧ ℓ ≤ 63" style="fillColor=#ffffff;strokeColor=#111111;strokeWidth=2.1;fontColor=#111111;fontFamily=Arial;fontSize=26;align=center;verticalAlign=middle;html=0;whiteSpace=wrap;spacing=0;shape=rhombus;perimeter=rhombusPerimeter;">
           <mxGeometry as="geometry" x="77.0" y="619.0" width="342" height="148" />
@@ -76,7 +76,7 @@
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
         <mxCell id="b24" vertex="1" parent="1" value="Да" style="text;strokeColor=none;fillColor=none;html=0;align=center;verticalAlign=middle;fontSize=23;fontColor=#111111;fontFamily=Arial;">
-          <mxGeometry as="geometry" x="251.0" y="468.0" width="58" height="30" />
+          <mxGeometry as="geometry" x="251" y="464" width="58" height="30" />
         </mxCell>
         <mxCell id="e25" edge="1" parent="1" source="scan" target="full" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;strokeColor=#111111;strokeWidth=2.1;">
           <mxGeometry as="geometry" relative="1" />

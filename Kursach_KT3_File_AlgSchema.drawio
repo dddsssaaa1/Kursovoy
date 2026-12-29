@@ -22,13 +22,13 @@
         <mxCell id="node_4" parent="1" vertex="1" value="Подготовить пустые ряды&#10;и обнулить счётчики" style="rounded=0;fontSize=18;fontFamily=Arial;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.6;">
           <mxGeometry as="geometry" x="238.0" y="632.0" width="304" height="86" />
         </mxCell>
-        <mxCell id="node_5" parent="1" vertex="1" value="Есть поле T?" style="rhombus;fontSize=18;fontFamily=Arial;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.6;">
+        <mxCell id="node_5" parent="1" vertex="1" value="fscanf вернул&#10;число полей?" style="rhombus;fontSize=18;fontFamily=Arial;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.6;">
           <mxGeometry as="geometry" x="240.0" y="767.0" width="300" height="116" />
         </mxCell>
         <mxCell id="node_b5" parent="1" vertex="1" value="Закрыть файл" style="rounded=0;fontSize=18;fontFamily=Arial;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.6;">
           <mxGeometry as="geometry" x="628.0" y="782.0" width="304" height="86" />
         </mxCell>
-        <mxCell id="node_6" parent="1" vertex="1" value="Считаны поля&#10;K и X?" style="rhombus;fontSize=18;fontFamily=Arial;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.6;">
+        <mxCell id="node_6" parent="1" vertex="1" value="Три поля&#10;до 63 байт?" style="rhombus;fontSize=18;fontFamily=Arial;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.6;">
           <mxGeometry as="geometry" x="240.0" y="917.0" width="300" height="116" />
         </mxCell>
         <mxCell id="node_b6" parent="1" vertex="1" value="Ошибка записи&#10;Закрыть файл" style="rounded=0;fontSize=18;fontFamily=Arial;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.6;">
